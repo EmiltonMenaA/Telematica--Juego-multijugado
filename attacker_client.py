@@ -583,6 +583,7 @@ class AttackerUI:
             self.client.on_message = self._log_ui
             self.client.on_position_update = self._on_position_update
             self.client.on_resource_found = self._on_resource_found
+            self.client.on_attack_alert = self._on_attack_alert
             self.client.on_game_over = self._on_game_over
             
             if self.client.connect() and self.client.login():
@@ -651,6 +652,10 @@ class AttackerUI:
     def _on_resource_found(self, resource_id, x, y):
         """Callback: recurso encontrado"""
         self._log_ui(f"🔍 ¡RECURSO ENCONTRADO! {resource_id} en ({x}, {y})")
+
+    def _on_attack_alert(self, resource_id):
+        """Callback: alerta de ataque"""
+        self._log_ui(f"🛡️ ALERTA DE ATAQUE en {resource_id}")
     
     def _on_game_over(self, resultado):
         """Callback: juego terminado"""

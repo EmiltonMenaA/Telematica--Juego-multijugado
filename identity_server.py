@@ -120,8 +120,14 @@ def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
 
 
+def normalize_username(username):
+    """Normalizar nombre de usuario para evitar errores por espacios."""
+    return (username or '').strip()
+
+
 def create_user(username, password, role):
     """Crear un usuario nuevo con rol ATTACKER o DEFENDER"""
+    username = normalize_username(username)
     role = role.upper()
     if role not in ('ATTACKER', 'DEFENDER'):
         return None, 'Rol inválido'
@@ -144,6 +150,7 @@ def create_user(username, password, role):
 
 def get_user(username):
     """Obtener usuario de la BD"""
+    username = normalize_username(username)
     conn = sqlite3.connect(DB_FILE)
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
@@ -263,7 +270,7 @@ def login():
     
     try:
         data = request.get_json(silent=True) or {}
-        username = (data.get('username') or '').strip()
+        username = normalize_username(data.get('username'))
         password = data.get('password') or ''
         
         if not username or not password:
@@ -304,7 +311,7 @@ def register():
 
     try:
         data = request.get_json(silent=True) or {}
-        username = (data.get('username') or '').strip()
+        username = normalize_username(data.get('username'))
         password = data.get('password') or ''
         role = (data.get('role') or '').strip().upper()
 
@@ -345,7 +352,7 @@ def get_user_info():
     logger.info(f"GET /user - IP: {request.remote_addr}")
     
     try:
-        username = request.args.get('username')
+        username = normalize_username(request.args.get('username'))
         token = request.args.get('token')
         
         if not username or not token:
@@ -391,7 +398,7 @@ def validate_user():
     logger.info(f"GET /validate - IP: {request.remote_addr}")
     
     try:
-        username = request.args.get('username')
+        username = normalize_username(request.args.get('username'))
         token = request.args.get('token')
         
         if not username or not token:
@@ -478,7 +485,7 @@ def join_room():
     
     try:
         data = request.get_json()
-        username = data.get('username')
+        username = normalize_username(data.get('username'))
         token = data.get('token')
         room_id = data.get('room_id')
         

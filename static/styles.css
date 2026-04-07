@@ -7,6 +7,73 @@ body {
   color: #e2e8f0;
 }
 
+.app-page {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-page .app-shell {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.app-page .sidebar {
+  padding: 24px 18px;
+  background: rgba(6, 21, 33, 0.96);
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.app-page .content {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.app-page .view {
+  display: none;
+  min-height: 100%;
+}
+
+.app-page .view.active {
+  display: block;
+}
+
+.app-page .game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.app-page .map-card,
+.app-page .controls-card,
+.app-page .welcome-card,
+.app-page .card {
+  min-width: 0;
+}
+
+.app-page .controls-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-page .event-list {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.app-page #viewGame,
+.app-page .game-layout,
+.app-page .controls-card {
+  min-height: 0;
+}
+
 .topbar {
   background: rgba(255, 255, 255, 0.95);
   border-bottom: 1px solid #cbd5e1;
@@ -233,6 +300,38 @@ input, select {
 }
 
 @media (max-width: 900px) {
+  .app-page {
+    height: auto;
+    overflow: auto;
+  }
+
+  .app-page .app-shell {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-page .sidebar {
+    overflow: visible;
+  }
+
+  .app-page .content {
+    overflow: visible;
+    padding: 16px;
+  }
+
+  .app-page .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app-page .controls-card {
+    order: 2;
+  }
+
+  .app-page .map-card {
+    order: 1;
+  }
+
   .topbar-inner {
     flex-direction: column;
     align-items: flex-start;

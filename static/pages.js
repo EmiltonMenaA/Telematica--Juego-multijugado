@@ -198,6 +198,16 @@ function detectResourcesIfAttacker() {
             state.discovered.add(id);
             addEvent(`RESOURCE_FOUND ${id} ${r.x} ${r.y}`);
             showMessage('gameMessage', `Detectaste ${id} automaticamente (distancia ${d.toFixed(1)})`, 'success');
+
+            const attackResource = document.getElementById('attackResource');
+            if (attackResource) {
+                attackResource.value = id;
+            }
+
+            const defendResource = document.getElementById('defendResource');
+            if (defendResource) {
+                defendResource.value = id;
+            }
         }
     });
 }
@@ -261,6 +271,7 @@ function setupGamePage() {
 
             addEvent(`ATTACK ${resourceId}`);
             addEvent(`ATTACK_STARTED ${resourceId}`);
+            addEvent(`ATTACK_ALERT ${resourceId}`);
             showMessage('gameMessage', `Ataque iniciado en ${resourceId}`, 'success');
         });
     }
