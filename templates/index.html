@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Control del Juego</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <h1 class="brand">Centro de Control</h1>
+            <p class="subtitle">Persona 2 - Identidad y Lobby</p>
+
+            <button id="navWelcome" class="nav-btn active">Inicio</button>
+            <button id="navLogin" class="nav-btn">Login</button>
+            <button id="navRegister" class="nav-btn">Registro</button>
+            <button id="navRooms" class="nav-btn">Salas</button>
+            <button id="navGame" class="nav-btn" disabled>Juego</button>
+
+            <div class="session-box" id="sessionBox">
+                <div><strong>Usuario:</strong> <span id="sessionUser">-</span></div>
+                <div><strong>Rol:</strong> <span id="sessionRole">-</span></div>
+                <div><strong>Sala:</strong> <span id="sessionRoom">-</span></div>
+                <button id="logoutBtn" class="secondary-btn">Cerrar sesion</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section id="viewWelcome" class="view active">
+                <div class="welcome-wrap">
+                    <div class="welcome-card">
+                        <p class="kicker">MODO COMPETITIVO</p>
+                        <h2>Bienvenido a El Destructor</h2>
+                        <p class="lead dark">Explora el mapa, encuentra recursos criticos y domina la partida.</p>
+                        <button id="startBtn" class="primary-btn large-btn">Empezar a jugar</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="viewLogin" class="view">
+                <h2>Login</h2>
+                <p class="lead">Entra con tus credenciales para ir al lobby de salas.</p>
+                <div class="card auth-single">
+                    <div id="loginMessage" class="message"></div>
+                    <label>Usuario</label>
+                    <input id="loginUsername" type="text" placeholder="Tu usuario">
+                    <label>Contrasena</label>
+                    <input id="loginPassword" type="password" placeholder="Tu contrasena">
+                    <button id="loginBtn" class="primary-btn">Ingresar</button>
+                </div>
+            </section>
+
+            <section id="viewRegister" class="view">
+                <h2>Registro</h2>
+                <p class="lead">Crea una cuenta y elige tu rol: ATTACKER o DEFENDER.</p>
+                <div class="card auth-single">
+                    <div id="registerMessage" class="message"></div>
+                    <label>Usuario</label>
+                    <input id="registerUsername" type="text" placeholder="Nuevo usuario">
+                    <label>Contrasena</label>
+                    <input id="registerPassword" type="password" placeholder="Nueva contrasena">
+                    <label>Rol</label>
+                    <div class="role-pick">
+                        <label><input type="radio" name="role" value="ATTACKER" checked> ATTACKER</label>
+                        <label><input type="radio" name="role" value="DEFENDER"> DEFENDER</label>
+                    </div>
+                    <button id="registerBtn" class="primary-btn">Crear cuenta</button>
+                </div>
+            </section>
+
+            <section id="viewRooms" class="view">
+                <h2>Salas activas</h2>
+                <p class="lead">Selecciona una sala para entrar al juego.</p>
+                <div id="roomsMessage" class="message"></div>
+                <button id="reloadRoomsBtn" class="secondary-btn">Recargar salas</button>
+                <div id="roomsList" class="rooms-grid"></div>
+            </section>
+
+            <section id="viewGame" class="view">
+                <h2>Interfaz de partida</h2>
+                <p class="lead">Mapa 2D 100x100 con recursos fijos R1(20,20) y R2(80,80).</p>
+
+                <div id="gameMessage" class="message"></div>
+
+                <div class="game-layout">
+                    <div class="card map-card">
+                        <div class="map-header">
+                            <span>Mundo 100x100</span>
+                            <span id="positionBadge">Posicion: (0,0)</span>
+                        </div>
+                        <div id="gameMap" class="map"></div>
+                        <div class="map-legend">
+                            <span><i class="dot player"></i> Tu jugador</span>
+                            <span><i class="dot r1"></i> R1</span>
+                            <span><i class="dot r2"></i> R2</span>
+                        </div>
+                    </div>
+
+                    <div class="card controls-card">
+                        <h3>Movimiento</h3>
+                        <div class="inline-fields">
+                            <input id="moveX" type="number" min="0" max="99" value="50">
+                            <input id="moveY" type="number" min="0" max="99" value="50">
+                            <button id="moveBtn" class="primary-btn">MOVE x y</button>
+                        </div>
+
+                        <div id="attackerPanel" class="role-panel">
+                            <h3>Panel ATTACKER</h3>
+                            <p>Deteccion automatica si estas a distancia menor o igual a 5.</p>
+                            <button id="scanBtn" class="secondary-btn">SCAN</button>
+                            <div class="inline-fields">
+                                <select id="attackResource">
+                                    <option value="R1">R1</option>
+                                    <option value="R2">R2</option>
+                                </select>
+                                <button id="attackBtn" class="danger-btn">ATTACK</button>
+                            </div>
+                        </div>
+
+                        <div id="defenderPanel" class="role-panel hidden">
+                            <h3>Panel DEFENDER</h3>
+                            <p>Si recibes alerta, muévete al recurso y defiende a tiempo.</p>
+                            <div class="inline-fields">
+                                <select id="defendResource">
+                                    <option value="R1">R1</option>
+                                    <option value="R2">R2</option>
+                                </select>
+                                <button id="defendBtn" class="secondary-btn">DEFEND</button>
+                            </div>
+                        </div>
+
+                        <h3>Eventos</h3>
+                        <ul id="eventList" class="event-list"></ul>
+
+                        <h3>Reglas rapidas</h3>
+                        <ul class="event-list">
+                            <li>Mundo: mapa 2D de 100x100.</li>
+                            <li>Recursos fijos: R1(20,20) y R2(80,80).</li>
+                            <li>MOVE x y solo dentro del mapa.</li>
+                            <li>Solo ATTACKER detecta recursos a distancia menor o igual a 5.</li>
+                            <li>ATTACK solo ATTACKER y solo si esta cerca del recurso.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

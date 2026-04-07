@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Salas - El Destructor{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Salas activas</h2>
+    <p>Elige una sala para entrar al juego.</p>
+    <div id="roomsMessage" class="message"></div>
+    <button id="reloadRoomsBtn" class="btn">Recargar salas</button>
+    <div id="roomsList" class="rooms-grid"></div>
+</section>
+{% endblock %}

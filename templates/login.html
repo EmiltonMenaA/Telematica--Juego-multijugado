@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Login - El Destructor{% endblock %}
+{% block content %}
+<section class="auth-header panel">
+    <p class="kicker">Acceso Seguro</p>
+    <h2>Ingreso al sistema</h2>
+    <p class="auth-subtitle">Inicia sesion o registra una cuenta nueva para entrar al lobby de salas.</p>
+</section>
+
+<div class="grid-2">
+    <section class="panel auth-card">
+        <h3>Login</h3>
+        <div id="loginMessage" class="message"></div>
+        <label>Usuario</label>
+        <input id="loginUsername" type="text" placeholder="Tu usuario">
+        <label>Contrasena</label>
+        <input id="loginPassword" type="password" placeholder="Tu contrasena">
+        <button id="loginBtn" class="btn btn-primary">Ingresar</button>
+    </section>
+
+    <section class="panel auth-card">
+        <h3>Registro</h3>
+        <div id="registerMessage" class="message"></div>
+        <label>Usuario</label>
+        <input id="registerUsername" type="text" placeholder="Nuevo usuario">
+        <label>Contrasena</label>
+        <input id="registerPassword" type="password" placeholder="Nueva contrasena">
+        <label>Rol</label>
+        <div class="role-row">
+            <label><input type="radio" name="role" value="ATTACKER" checked> ATTACKER</label>
+            <label><input type="radio" name="role" value="DEFENDER"> DEFENDER</label>
+        </div>
+        <button id="registerBtn" class="btn btn-primary">Crear cuenta</button>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Juego - El Destructor{% endblock %}
+{% block content %}
+<div class="grid-2">
+    <section class="panel">
+        <h2>Mundo 100x100</h2>
+        <p>Recursos fijos: R1(20,20) y R2(80,80)</p>
+        <div id="gameMessage" class="message"></div>
+        <div id="positionBadge">Posicion: (50,50)</div>
+        <div id="gameMap" class="map"></div>
+        <div class="legend">Jugador / R1 / R2</div>
+    </section>
+
+    <section class="panel">
+        <h2>Comandos</h2>
+        <label>X</label>
+        <input id="moveX" type="number" min="0" max="99" value="50">
+        <label>Y</label>
+        <input id="moveY" type="number" min="0" max="99" value="50">
+        <button id="moveBtn" class="btn btn-primary">MOVE x y</button>
+
+        <div id="attackerPanel">
+            <h3>ATTACKER</h3>
+            <p>Deteccion automatica a distancia menor o igual a 5.</p>
+            <button id="scanBtn" class="btn">SCAN</button>
+            <select id="attackResource">
+                <option value="R1">R1</option>
+                <option value="R2">R2</option>
+            </select>
+            <button id="attackBtn" class="btn btn-danger">ATTACK</button>
+        </div>
+
+        <div id="defenderPanel" class="hidden">
+            <h3>DEFENDER</h3>
+            <select id="defendResource">
+                <option value="R1">R1</option>
+                <option value="R2">R2</option>
+            </select>
+            <button id="defendBtn" class="btn">DEFEND</button>
+        </div>
+
+        <h3>Eventos</h3>
+        <ul id="eventList"></ul>
+    </section>
+</div>
+{% endblock %}
